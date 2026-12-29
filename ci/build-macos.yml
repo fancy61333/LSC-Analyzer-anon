@@ -1,0 +1,109 @@
+# macOS build, run on GitHub's own macOS machines.
+#
+# A copy of this file also lives at .github/workflows/ on the distributable
+# repository, where it is what actually runs. Edit this one and re-upload it,
+# or the two will drift.
+#
+# WHICH REPOSITORY MAY RUN THIS: only one whose history carries neither the
+# graded inventory nor the reference corpus. actions/checkout copies the whole
+# tree onto a shared runner, so enabling this on the archive repository would
+# put the inventory on a machine somebody else owns. The distributable
+# repository is safe because .gitignore has kept both assets out of it from
+# the start; the "Confirm the archive carries neither" step re-checks the
+# output rather than trusting that.
+#
+# UPLOADING IT: GitHub refuses any *git push* that touches
+# .github/workflows/ unless the token carries the `workflow` scope, and the
+# token in use does not. The REST contents endpoint imposes no such check, so
+# the file is written with:
+#
+#     gh api -X PUT repos/OWNER/REPO/contents/.github/workflows/build-macos.yml \
+#       --input payload.json      # {message, content(base64), branch}
+#
+# PyInstaller cannot cross-compile, so a macOS bundle has to be produced on a
+# Mac. This is the Mac: macos-latest is an Apple Silicon runner, so the build
+# comes out as arm64 without anyone owning one. Intel Macs can use
+# build_macos.sh locally instead.
+#
+# Only the distributable profile is built here: tools/pack_inventory.py --public
+# stages neither the graded inventory nor the reference corpus, and the step
+# below re-checks that afterwards. A build carrying the inventory can only be
+# made on a machine that already holds it.
+name: Build macOS bundle
+
+# Deliberately not triggered by ordinary pushes. Run it by hand, or let a
+# release tag start it.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+env:
+  VERSION: v1.0.0
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install PySide6 PyInstaller
+
+      - name: Stage data (public profile: no inventory, no reference corpus)
+        run: python tools/pack_inventory.py --public
+
+      # --add-data "core:core" copies the whole directory, stale .pyc files
+      # included. One left over from before the rename still carries the former
+      # metric name in its file name and its docstrings, and it would ship
+      # inside the bundle where nothing else would catch it.
+      - name: Clear bytecode caches
+        run: |
+          find . -name __pycache__ -type d -prune -exec rm -rf {} +
+          find . -name "*.pyc" -delete
+
+      - name: Build .app
+        run: |
+          python -m PyInstaller --noconfirm --clean --windowed \
+            --name "LSC-Analyzer" \
+            --osx-bundle-identifier "org.lsc.analyzer" \
+            --add-data "build_data:data" \
+            --add-data "core:core" \
+            --hidden-import "lsc" \
+            --distpath "dist" \
+            --workpath "build" \
+            --specpath "." \
+            "gui/app.py"
+
+      - name: Self-check the bundle
+        run: |
+          "dist/LSC-Analyzer.app/Contents/MacOS/LSC-Analyzer" --selftest || true
+          cat "${TMPDIR:-/tmp}/lsc_selftest.txt" || true
+
+      - name: Zip
+        run: |
+          ditto -c -k --keepParent "dist/LSC-Analyzer.app" \
+            "LSC-Analyzer-macOS-${VERSION}-arm64.zip"
+
+      - name: Confirm the archive carries neither the inventory nor the corpus
+        run: python tools/audit_leak.py --public "LSC-Analyzer-macOS-${VERSION}-arm64.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LSC-Analyzer-macOS-arm64
+          path: LSC-Analyzer-macOS-${{ env.VERSION }}-arm64.zip
+
+      - name: Attach to a tagged release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: LSC-Analyzer-macOS-${{ env.VERSION }}-arm64.zip

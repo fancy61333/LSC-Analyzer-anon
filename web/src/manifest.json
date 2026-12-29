@@ -1,0 +1,19 @@
+{
+  "name": "LSC Analyzer",
+  "short_name": "LSC",
+  "description": "A Character-Level Text Profiling Tool for Classical Chinese Poetry",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F9FA",
+  "theme_color": "#2C3E50",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

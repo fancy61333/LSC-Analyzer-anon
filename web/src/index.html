@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2C3E50">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LSC">
+<link rel="manifest" href="manifest.json">
+<title>LSC Analyzer</title>
+<style>
+  :root {
+    --ink: #2C3E50; --muted: #7F8C8D; --line: #E3E7EA;
+    --ok: #27AE60; --bad: #C0392B; --accent: #2C3E50; --bg: #F7F9FA;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 14px 14px 28px; background: var(--bg); color: var(--ink);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+      "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 2px 0 2px; letter-spacing: .2px; }
+  .sub { color: var(--muted); font-size: 12.5px; margin-bottom: 2px; }
+  .ver { color: var(--muted); font-size: 11px; margin-bottom: 12px; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px; margin-bottom: 12px;
+  }
+  .status { font-size: 12.5px; margin-bottom: 8px; }
+  .status.ok { color: var(--ok); }
+  .status.bad { color: var(--bad); }
+  .status.muted { color: var(--muted); }
+  .message { font-size: 12.5px; color: var(--ok); min-height: 16px; margin: 4px 0; }
+  .message.bad { color: var(--bad); }
+  label.cap {
+    display: block; font-size: 12px; color: var(--muted);
+    margin: 0 0 6px; font-weight: 600;
+  }
+  textarea {
+    width: 100%; min-height: 96px; resize: vertical; padding: 10px;
+    border: 1px solid var(--line); border-radius: 8px; font-size: 15px;
+    font-family: inherit; line-height: 1.7; color: var(--ink);
+  }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  button {
+    flex: 1 1 auto; min-width: 110px; padding: 10px 12px; font-size: 14px;
+    font-family: inherit; color: #fff; background: var(--accent);
+    border: 0; border-radius: 8px; cursor: pointer;
+  }
+  button:disabled { background: #BDC3C7; cursor: not-allowed; }
+  button.ghost { background: #fff; color: var(--accent); border: 1px solid var(--line); }
+  button.link {
+    flex: 0 0 auto; min-width: 0; background: none; color: var(--accent);
+    border: 1px solid var(--line); padding: 6px 10px; font-size: 12.5px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .cell { min-width: 0; }
+  .cell .k { font-size: 10.5px; color: var(--muted); text-transform: none; }
+  .cell .v { font-size: 15px; font-weight: 700; word-break: break-all; }
+  .hero { grid-column: 1 / -1; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 2px; }
+  .hero .v { font-size: 32px; color: var(--ink); }
+  .profile {
+    word-break: break-all; line-height: 2.1; font-size: 15px;
+    max-height: 150px; overflow-y: auto;
+  }
+  .profile .ch { margin-right: 2px; }
+  .profile i { font-style: normal; font-size: 10px; font-weight: 700; }
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  th, td {
+    text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  th { color: var(--muted); font-weight: 600; }
+  .disc {
+    color: #95A5A6; font-size: 11px; line-height: 1.5;
+    margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line);
+  }
+  input[type=file] { display: none; }
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .hero .v { font-size: 28px; }
+    /* four buttons on one line collide below ~520px; pair them up instead */
+    .btns button { flex: 1 1 calc(50% - 4px); min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>LSC Analyzer</h1>
+  <div class="sub">A Character-Level Text Profiling Tool for Classical Chinese Poetry</div>
+  <div class="ver" id="ver"></div>
+
+  <div class="card">
+    <div class="status bad" id="invStatus"></div>
+    <button class="link" id="btnInventory">Load inventory …</button>
+    <input type="file" id="fileInventory" accept=".csv,.bin">
+    <div class="status muted" id="refStatus"></div>
+    <button class="link" id="btnRef">Load reference corpus …</button>
+    <input type="file" id="fileRef" accept=".csv">
+  </div>
+
+  <div class="card">
+    <label class="cap" for="input">Paste Classical Chinese poem:</label>
+    <textarea id="input" placeholder="白日依山尽，黄河入海流。欲穷千里目，更上一层楼。"></textarea>
+    <div class="btns">
+      <button id="btnAnalyze">Analyze</button>
+      <button id="btnFile" class="ghost">Load .txt / .csv …</button>
+      <button id="btnExport" class="ghost">Export CSV</button>
+      <button id="btnClear" class="ghost">Clear</button>
+    </div>
+    <input type="file" id="fileBatch" accept=".txt,.csv" multiple>
+    <div class="message" id="message"></div>
+  </div>
+
+  <div class="card">
+    <div class="grid">
+      <div class="cell hero"><div class="k">LSC</div><div class="v" id="mLSC">—</div></div>
+      <div class="cell"><div class="k">ACD*</div><div class="v" id="mACD">—</div></div>
+      <div class="cell"><div class="k">HDCR</div><div class="v" id="mHDCR">—</div></div>
+      <div class="cell"><div class="k">OOVR</div><div class="v" id="mOOVR">—</div></div>
+      <div class="cell"><div class="k">TL*</div><div class="v" id="mTL">—</div></div>
+      <div class="cell"><div class="k">N (chars)</div><div class="v" id="mN">—</div></div>
+      <div class="cell"><div class="k">LSC_char</div><div class="v" id="mLSCchar">—</div></div>
+      <div class="cell"><div class="k">Corpus band</div><div class="v" id="mBand">—</div></div>
+      <div class="cell"><div class="k">A–E / OOV</div><div class="v" id="mDist">—</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <label class="cap">Character profile</label>
+    <div class="profile" id="profile"></div>
+  </div>
+
+  <div class="card">
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>title</th><th>N</th><th>ACD</th><th>ACD*</th><th>HDCR</th>
+          <th>OOVR</th><th>TL*</th><th>LSC_char</th><th>LSC</th><th>band</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="disc" id="disc"></div>
+</div>
+
+<script>/*__CORE_JS__*/</script>
+<script>/*__EMBED__*/</script>
+<script>/*__APP_JS__*/</script>
+</body>
+</html>

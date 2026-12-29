@@ -1,0 +1,35 @@
+# Citation metadata for LSC Analyzer.
+# The author block is deliberately a neutral placeholder so that nothing
+# generated from this anonymous repository identifies the authors during
+# masked review.
+
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "LSC Analyzer"
+abstract: >-
+  LSC Analyzer computes the LyraScalaChinese (LSC) for
+  classical Chinese poetry. A poem is normalised to CJK characters, matched
+  against a graded character inventory, and scored on four components:
+  normalised average character difficulty (ACD*), high-difficulty character
+  ratio (HDCR), out-of-vocabulary ratio (OOVR) and normalised text length
+  (TL*). The tool also reports the character-level component on its own
+  scale, a per-character profile, and the position of the text within a
+  reference corpus. It ships as a desktop application (PySide6) and as a
+  single-file browser build. Definitions, weighting and band boundaries are
+  given in the associated study rather than in this metadata.
+authors:
+  - name: "LSC Analyzer development team"
+version: 1.0.0
+date-released: "2026-09-26"
+license: MIT
+keywords:
+  - classical Chinese poetry
+  - readability
+  - text difficulty
+  - graded vocabulary
+  - Chinese as a second language
+  - international Chinese language education
+  - digital humanities
+# Note: the graded character inventory and the reference corpus are not
+# distributed with the software - see the README.
