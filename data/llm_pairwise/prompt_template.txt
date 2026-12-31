@@ -1,0 +1,9 @@
+以中文为第二语言的学习者为对象，比较以下两段古诗词在汉字识读方面的难度。
+{criteria_instruction}
+A
+{poem_a}
+{grade_a}
+B
+{poem_b}
+{grade_b}
+{output_instruction}
