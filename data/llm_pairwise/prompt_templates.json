@@ -1,0 +1,29 @@
+{
+  "task_prefix": "以中文为第二语言的学习者为对象，比较以下两段古诗词在汉字识读方面的难度。",
+  "conditions": {
+    "Direct": {
+      "criteria_instruction": "",
+      "grade_instruction": "",
+      "description": "Judgment based on poem text without additional criteria or character-grade information."
+    },
+    "Criteria": {
+      "criteria_instruction": "请考虑生僻或不熟悉的字、古汉语用字、古今义差异、难字集中程度及不常见的字形。不要根据文学价值、背诵熟悉度或作者知名度判断。",
+      "grade_instruction": "",
+      "description": "Judgment guided by explicit character-related difficulty criteria."
+    },
+    "Grade": {
+      "criteria_instruction": "请考虑生僻或不熟悉的字、古汉语用字、古今义差异、难字集中程度及不常见的字形。不要根据文学价值、背诵熟悉度或作者知名度判断。",
+      "grade_instruction": "另附按原文顺序逐字对应的字表等级。A、B、C、D、E依次由易到难。OOV表示字表未收录。",
+      "description": "Criteria-guided judgment supplemented with character-level grade sequences. The grade inventory itself is not included in this public release."
+    }
+  },
+  "poem_fields": {
+    "poem_a": "normalized poem text",
+    "poem_b": "normalized poem text",
+    "grade_a": "space-separated grade labels aligned character by character; Grade condition only",
+    "grade_b": "space-separated grade labels aligned character by character; Grade condition only"
+  },
+  "output_instruction": "A更难选A，B更难选B，难度相当选T。只返回JSON，例如 {\"choice\":\"A\"}、{\"choice\":\"B\"} 或 {\"choice\":\"T\"}。",
+  "output_schema": {"choice": ["A", "B", "T"]},
+  "note": "No character-grade labels, expert references, gold pair directions, or model responses are included."
+}
