@@ -1,0 +1,9 @@
+{
+  "dataset": "LSC pairwise evaluation pairs",
+  "version": "1.0",
+  "n_pairs": 136,
+  "pair_policy": "All unordered combinations of the 17 poems. Pair order is canonical and does not encode a preferred difficulty direction.",
+  "pairs": [
+
+  ]
+}
