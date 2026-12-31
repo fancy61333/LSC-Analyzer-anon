@@ -4,6 +4,685 @@
   "n_pairs": 136,
   "pair_policy": "All unordered combinations of the 17 poems. Pair order is canonical and does not encode a preferred difficulty direction.",
   "pairs": [
-
+    {
+      "pair_id": "PAIR_001",
+      "poem_a": "P01",
+      "poem_b": "P02"
+    },
+    {
+      "pair_id": "PAIR_002",
+      "poem_a": "P01",
+      "poem_b": "P03"
+    },
+    {
+      "pair_id": "PAIR_003",
+      "poem_a": "P01",
+      "poem_b": "P05"
+    },
+    {
+      "pair_id": "PAIR_004",
+      "poem_a": "P01",
+      "poem_b": "P06"
+    },
+    {
+      "pair_id": "PAIR_005",
+      "poem_a": "P01",
+      "poem_b": "P07"
+    },
+    {
+      "pair_id": "PAIR_006",
+      "poem_a": "P01",
+      "poem_b": "P08"
+    },
+    {
+      "pair_id": "PAIR_007",
+      "poem_a": "P01",
+      "poem_b": "P09"
+    },
+    {
+      "pair_id": "PAIR_008",
+      "poem_a": "P01",
+      "poem_b": "P10"
+    },
+    {
+      "pair_id": "PAIR_009",
+      "poem_a": "P01",
+      "poem_b": "P11"
+    },
+    {
+      "pair_id": "PAIR_010",
+      "poem_a": "P01",
+      "poem_b": "P12"
+    },
+    {
+      "pair_id": "PAIR_011",
+      "poem_a": "P01",
+      "poem_b": "P13"
+    },
+    {
+      "pair_id": "PAIR_012",
+      "poem_a": "P01",
+      "poem_b": "P14"
+    },
+    {
+      "pair_id": "PAIR_013",
+      "poem_a": "P01",
+      "poem_b": "P15"
+    },
+    {
+      "pair_id": "PAIR_014",
+      "poem_a": "P01",
+      "poem_b": "P16"
+    },
+    {
+      "pair_id": "PAIR_015",
+      "poem_a": "P01",
+      "poem_b": "P17"
+    },
+    {
+      "pair_id": "PAIR_016",
+      "poem_a": "P01",
+      "poem_b": "P18"
+    },
+    {
+      "pair_id": "PAIR_017",
+      "poem_a": "P02",
+      "poem_b": "P03"
+    },
+    {
+      "pair_id": "PAIR_018",
+      "poem_a": "P02",
+      "poem_b": "P05"
+    },
+    {
+      "pair_id": "PAIR_019",
+      "poem_a": "P02",
+      "poem_b": "P06"
+    },
+    {
+      "pair_id": "PAIR_020",
+      "poem_a": "P02",
+      "poem_b": "P07"
+    },
+    {
+      "pair_id": "PAIR_021",
+      "poem_a": "P02",
+      "poem_b": "P08"
+    },
+    {
+      "pair_id": "PAIR_022",
+      "poem_a": "P02",
+      "poem_b": "P09"
+    },
+    {
+      "pair_id": "PAIR_023",
+      "poem_a": "P02",
+      "poem_b": "P10"
+    },
+    {
+      "pair_id": "PAIR_024",
+      "poem_a": "P02",
+      "poem_b": "P11"
+    },
+    {
+      "pair_id": "PAIR_025",
+      "poem_a": "P02",
+      "poem_b": "P12"
+    },
+    {
+      "pair_id": "PAIR_026",
+      "poem_a": "P02",
+      "poem_b": "P13"
+    },
+    {
+      "pair_id": "PAIR_027",
+      "poem_a": "P02",
+      "poem_b": "P14"
+    },
+    {
+      "pair_id": "PAIR_028",
+      "poem_a": "P02",
+      "poem_b": "P15"
+    },
+    {
+      "pair_id": "PAIR_029",
+      "poem_a": "P02",
+      "poem_b": "P16"
+    },
+    {
+      "pair_id": "PAIR_030",
+      "poem_a": "P02",
+      "poem_b": "P17"
+    },
+    {
+      "pair_id": "PAIR_031",
+      "poem_a": "P02",
+      "poem_b": "P18"
+    },
+    {
+      "pair_id": "PAIR_032",
+      "poem_a": "P03",
+      "poem_b": "P05"
+    },
+    {
+      "pair_id": "PAIR_033",
+      "poem_a": "P03",
+      "poem_b": "P06"
+    },
+    {
+      "pair_id": "PAIR_034",
+      "poem_a": "P03",
+      "poem_b": "P07"
+    },
+    {
+      "pair_id": "PAIR_035",
+      "poem_a": "P03",
+      "poem_b": "P08"
+    },
+    {
+      "pair_id": "PAIR_036",
+      "poem_a": "P03",
+      "poem_b": "P09"
+    },
+    {
+      "pair_id": "PAIR_037",
+      "poem_a": "P03",
+      "poem_b": "P10"
+    },
+    {
+      "pair_id": "PAIR_038",
+      "poem_a": "P03",
+      "poem_b": "P11"
+    },
+    {
+      "pair_id": "PAIR_039",
+      "poem_a": "P03",
+      "poem_b": "P12"
+    },
+    {
+      "pair_id": "PAIR_040",
+      "poem_a": "P03",
+      "poem_b": "P13"
+    },
+    {
+      "pair_id": "PAIR_041",
+      "poem_a": "P03",
+      "poem_b": "P14"
+    },
+    {
+      "pair_id": "PAIR_042",
+      "poem_a": "P03",
+      "poem_b": "P15"
+    },
+    {
+      "pair_id": "PAIR_043",
+      "poem_a": "P03",
+      "poem_b": "P16"
+    },
+    {
+      "pair_id": "PAIR_044",
+      "poem_a": "P03",
+      "poem_b": "P17"
+    },
+    {
+      "pair_id": "PAIR_045",
+      "poem_a": "P03",
+      "poem_b": "P18"
+    },
+    {
+      "pair_id": "PAIR_046",
+      "poem_a": "P05",
+      "poem_b": "P06"
+    },
+    {
+      "pair_id": "PAIR_047",
+      "poem_a": "P05",
+      "poem_b": "P07"
+    },
+    {
+      "pair_id": "PAIR_048",
+      "poem_a": "P05",
+      "poem_b": "P08"
+    },
+    {
+      "pair_id": "PAIR_049",
+      "poem_a": "P05",
+      "poem_b": "P09"
+    },
+    {
+      "pair_id": "PAIR_050",
+      "poem_a": "P05",
+      "poem_b": "P10"
+    },
+    {
+      "pair_id": "PAIR_051",
+      "poem_a": "P05",
+      "poem_b": "P11"
+    },
+    {
+      "pair_id": "PAIR_052",
+      "poem_a": "P05",
+      "poem_b": "P12"
+    },
+    {
+      "pair_id": "PAIR_053",
+      "poem_a": "P05",
+      "poem_b": "P13"
+    },
+    {
+      "pair_id": "PAIR_054",
+      "poem_a": "P05",
+      "poem_b": "P14"
+    },
+    {
+      "pair_id": "PAIR_055",
+      "poem_a": "P05",
+      "poem_b": "P15"
+    },
+    {
+      "pair_id": "PAIR_056",
+      "poem_a": "P05",
+      "poem_b": "P16"
+    },
+    {
+      "pair_id": "PAIR_057",
+      "poem_a": "P05",
+      "poem_b": "P17"
+    },
+    {
+      "pair_id": "PAIR_058",
+      "poem_a": "P05",
+      "poem_b": "P18"
+    },
+    {
+      "pair_id": "PAIR_059",
+      "poem_a": "P06",
+      "poem_b": "P07"
+    },
+    {
+      "pair_id": "PAIR_060",
+      "poem_a": "P06",
+      "poem_b": "P08"
+    },
+    {
+      "pair_id": "PAIR_061",
+      "poem_a": "P06",
+      "poem_b": "P09"
+    },
+    {
+      "pair_id": "PAIR_062",
+      "poem_a": "P06",
+      "poem_b": "P10"
+    },
+    {
+      "pair_id": "PAIR_063",
+      "poem_a": "P06",
+      "poem_b": "P11"
+    },
+    {
+      "pair_id": "PAIR_064",
+      "poem_a": "P06",
+      "poem_b": "P12"
+    },
+    {
+      "pair_id": "PAIR_065",
+      "poem_a": "P06",
+      "poem_b": "P13"
+    },
+    {
+      "pair_id": "PAIR_066",
+      "poem_a": "P06",
+      "poem_b": "P14"
+    },
+    {
+      "pair_id": "PAIR_067",
+      "poem_a": "P06",
+      "poem_b": "P15"
+    },
+    {
+      "pair_id": "PAIR_068",
+      "poem_a": "P06",
+      "poem_b": "P16"
+    },
+    {
+      "pair_id": "PAIR_069",
+      "poem_a": "P06",
+      "poem_b": "P17"
+    },
+    {
+      "pair_id": "PAIR_070",
+      "poem_a": "P06",
+      "poem_b": "P18"
+    },
+    {
+      "pair_id": "PAIR_071",
+      "poem_a": "P07",
+      "poem_b": "P08"
+    },
+    {
+      "pair_id": "PAIR_072",
+      "poem_a": "P07",
+      "poem_b": "P09"
+    },
+    {
+      "pair_id": "PAIR_073",
+      "poem_a": "P07",
+      "poem_b": "P10"
+    },
+    {
+      "pair_id": "PAIR_074",
+      "poem_a": "P07",
+      "poem_b": "P11"
+    },
+    {
+      "pair_id": "PAIR_075",
+      "poem_a": "P07",
+      "poem_b": "P12"
+    },
+    {
+      "pair_id": "PAIR_076",
+      "poem_a": "P07",
+      "poem_b": "P13"
+    },
+    {
+      "pair_id": "PAIR_077",
+      "poem_a": "P07",
+      "poem_b": "P14"
+    },
+    {
+      "pair_id": "PAIR_078",
+      "poem_a": "P07",
+      "poem_b": "P15"
+    },
+    {
+      "pair_id": "PAIR_079",
+      "poem_a": "P07",
+      "poem_b": "P16"
+    },
+    {
+      "pair_id": "PAIR_080",
+      "poem_a": "P07",
+      "poem_b": "P17"
+    },
+    {
+      "pair_id": "PAIR_081",
+      "poem_a": "P07",
+      "poem_b": "P18"
+    },
+    {
+      "pair_id": "PAIR_082",
+      "poem_a": "P08",
+      "poem_b": "P09"
+    },
+    {
+      "pair_id": "PAIR_083",
+      "poem_a": "P08",
+      "poem_b": "P10"
+    },
+    {
+      "pair_id": "PAIR_084",
+      "poem_a": "P08",
+      "poem_b": "P11"
+    },
+    {
+      "pair_id": "PAIR_085",
+      "poem_a": "P08",
+      "poem_b": "P12"
+    },
+    {
+      "pair_id": "PAIR_086",
+      "poem_a": "P08",
+      "poem_b": "P13"
+    },
+    {
+      "pair_id": "PAIR_087",
+      "poem_a": "P08",
+      "poem_b": "P14"
+    },
+    {
+      "pair_id": "PAIR_088",
+      "poem_a": "P08",
+      "poem_b": "P15"
+    },
+    {
+      "pair_id": "PAIR_089",
+      "poem_a": "P08",
+      "poem_b": "P16"
+    },
+    {
+      "pair_id": "PAIR_090",
+      "poem_a": "P08",
+      "poem_b": "P17"
+    },
+    {
+      "pair_id": "PAIR_091",
+      "poem_a": "P08",
+      "poem_b": "P18"
+    },
+    {
+      "pair_id": "PAIR_092",
+      "poem_a": "P09",
+      "poem_b": "P10"
+    },
+    {
+      "pair_id": "PAIR_093",
+      "poem_a": "P09",
+      "poem_b": "P11"
+    },
+    {
+      "pair_id": "PAIR_094",
+      "poem_a": "P09",
+      "poem_b": "P12"
+    },
+    {
+      "pair_id": "PAIR_095",
+      "poem_a": "P09",
+      "poem_b": "P13"
+    },
+    {
+      "pair_id": "PAIR_096",
+      "poem_a": "P09",
+      "poem_b": "P14"
+    },
+    {
+      "pair_id": "PAIR_097",
+      "poem_a": "P09",
+      "poem_b": "P15"
+    },
+    {
+      "pair_id": "PAIR_098",
+      "poem_a": "P09",
+      "poem_b": "P16"
+    },
+    {
+      "pair_id": "PAIR_099",
+      "poem_a": "P09",
+      "poem_b": "P17"
+    },
+    {
+      "pair_id": "PAIR_100",
+      "poem_a": "P09",
+      "poem_b": "P18"
+    },
+    {
+      "pair_id": "PAIR_101",
+      "poem_a": "P10",
+      "poem_b": "P11"
+    },
+    {
+      "pair_id": "PAIR_102",
+      "poem_a": "P10",
+      "poem_b": "P12"
+    },
+    {
+      "pair_id": "PAIR_103",
+      "poem_a": "P10",
+      "poem_b": "P13"
+    },
+    {
+      "pair_id": "PAIR_104",
+      "poem_a": "P10",
+      "poem_b": "P14"
+    },
+    {
+      "pair_id": "PAIR_105",
+      "poem_a": "P10",
+      "poem_b": "P15"
+    },
+    {
+      "pair_id": "PAIR_106",
+      "poem_a": "P10",
+      "poem_b": "P16"
+    },
+    {
+      "pair_id": "PAIR_107",
+      "poem_a": "P10",
+      "poem_b": "P17"
+    },
+    {
+      "pair_id": "PAIR_108",
+      "poem_a": "P10",
+      "poem_b": "P18"
+    },
+    {
+      "pair_id": "PAIR_109",
+      "poem_a": "P11",
+      "poem_b": "P12"
+    },
+    {
+      "pair_id": "PAIR_110",
+      "poem_a": "P11",
+      "poem_b": "P13"
+    },
+    {
+      "pair_id": "PAIR_111",
+      "poem_a": "P11",
+      "poem_b": "P14"
+    },
+    {
+      "pair_id": "PAIR_112",
+      "poem_a": "P11",
+      "poem_b": "P15"
+    },
+    {
+      "pair_id": "PAIR_113",
+      "poem_a": "P11",
+      "poem_b": "P16"
+    },
+    {
+      "pair_id": "PAIR_114",
+      "poem_a": "P11",
+      "poem_b": "P17"
+    },
+    {
+      "pair_id": "PAIR_115",
+      "poem_a": "P11",
+      "poem_b": "P18"
+    },
+    {
+      "pair_id": "PAIR_116",
+      "poem_a": "P12",
+      "poem_b": "P13"
+    },
+    {
+      "pair_id": "PAIR_117",
+      "poem_a": "P12",
+      "poem_b": "P14"
+    },
+    {
+      "pair_id": "PAIR_118",
+      "poem_a": "P12",
+      "poem_b": "P15"
+    },
+    {
+      "pair_id": "PAIR_119",
+      "poem_a": "P12",
+      "poem_b": "P16"
+    },
+    {
+      "pair_id": "PAIR_120",
+      "poem_a": "P12",
+      "poem_b": "P17"
+    },
+    {
+      "pair_id": "PAIR_121",
+      "poem_a": "P12",
+      "poem_b": "P18"
+    },
+    {
+      "pair_id": "PAIR_122",
+      "poem_a": "P13",
+      "poem_b": "P14"
+    },
+    {
+      "pair_id": "PAIR_123",
+      "poem_a": "P13",
+      "poem_b": "P15"
+    },
+    {
+      "pair_id": "PAIR_124",
+      "poem_a": "P13",
+      "poem_b": "P16"
+    },
+    {
+      "pair_id": "PAIR_125",
+      "poem_a": "P13",
+      "poem_b": "P17"
+    },
+    {
+      "pair_id": "PAIR_126",
+      "poem_a": "P13",
+      "poem_b": "P18"
+    },
+    {
+      "pair_id": "PAIR_127",
+      "poem_a": "P14",
+      "poem_b": "P15"
+    },
+    {
+      "pair_id": "PAIR_128",
+      "poem_a": "P14",
+      "poem_b": "P16"
+    },
+    {
+      "pair_id": "PAIR_129",
+      "poem_a": "P14",
+      "poem_b": "P17"
+    },
+    {
+      "pair_id": "PAIR_130",
+      "poem_a": "P14",
+      "poem_b": "P18"
+    },
+    {
+      "pair_id": "PAIR_131",
+      "poem_a": "P15",
+      "poem_b": "P16"
+    },
+    {
+      "pair_id": "PAIR_132",
+      "poem_a": "P15",
+      "poem_b": "P17"
+    },
+    {
+      "pair_id": "PAIR_133",
+      "poem_a": "P15",
+      "poem_b": "P18"
+    },
+    {
+      "pair_id": "PAIR_134",
+      "poem_a": "P16",
+      "poem_b": "P17"
+    },
+    {
+      "pair_id": "PAIR_135",
+      "poem_a": "P16",
+      "poem_b": "P18"
+    },
+    {
+      "pair_id": "PAIR_136",
+      "poem_a": "P17",
+      "poem_b": "P18"
+    }
   ]
 }
