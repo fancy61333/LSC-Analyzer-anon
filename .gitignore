@@ -90,3 +90,13 @@ tools/probe_precision.py
 # The values tools/make_mac_source.py greps for. Untracked: committing the
 # blocklist would commit the figures and names it is meant to catch.
 tools/_audit_keywords.txt
+
+# Private pairwise evaluation assets and local outputs
+**/grades.json
+**/shuffled_grade_mapping.json
+**/reference.json
+**/gold*.json
+**/formal_answers.json
+**/pilot_answers.json
+**/shuffled_grade_output/
+*.private.json
